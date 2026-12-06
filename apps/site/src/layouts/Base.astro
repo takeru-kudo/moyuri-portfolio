@@ -1,9 +1,18 @@
 ---
+import "../styles/fonts-latin.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import type { NavKey } from "../lib/nav.ts";
+
 interface Props {
   title: string;
+  description?: string | null;
+  current?: NavKey | null;
 }
 
-const { title } = Astro.props;
+const { title, description, current = null } = Astro.props;
 ---
 
 <!doctype html>
@@ -13,10 +22,16 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="preload" href="/fonts/hedvig/hedvig-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/spartan/spartan-400-700-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <Header current={current} />
+    <main id="main" tabindex="-1">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

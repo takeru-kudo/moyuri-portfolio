@@ -1,0 +1,165 @@
+---
+import { Image } from "astro:assets";
+import peach from "../assets/peach.webp";
+import { getSiteContent } from "../lib/load.ts";
+import { nonBlank } from "../lib/text.ts";
+
+const { site } = await getSiteContent();
+const email = nonBlank(site?.email);
+const linkedin = nonBlank(site?.linkedinUrl);
+const links = [
+  { label: "Email", href: email ? `mailto:${email}` : null },
+  { label: "LinkedIn", href: linkedin },
+];
+---
+
+<footer class="site-footer" id="contact" aria-labelledby="contact-heading">
+  <div class="footer-body">
+    <h2 class="footer-title" id="contact-heading">Contact</h2>
+    <ul class="footer-links">
+      {
+        links.map((link) => (
+          <li>
+            {link.href ? (
+              <a class="footer-link" href={link.href} rel={link.href.startsWith("https:") ? "noopener noreferrer" : undefined}>
+                {link.label}
+              </a>
+            ) : (
+              <a class="footer-link" href="#" aria-disabled="true">
+                {link.label}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <a class="footer-peach" href="#top">
+    <Image class="footer-peach-img" src={peach} alt="" widths={[180, 360]} sizes="(min-width: 768px) 179px, 103px" />
+    <span class="visually-hidden">ページの先頭へ戻る</span>
+  </a>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: clip;
+    background: var(--color-footer);
+    border-top: 1px solid var(--color-border);
+    color: #fff;
+    view-timeline-name: --site-footer;
+    padding: clamp(2rem, 0.9641rem + 4.4199vw, 4rem) clamp(1.5rem, 0.4641rem + 4.4199vw, 4rem);
+  }
+
+  .footer-body {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: clamp(1.5rem, 1.25rem + 1.0608vw, 1.875rem);
+    justify-items: start;
+  }
+
+  .footer-title {
+    font-family: var(--font-spartan);
+    font-weight: 400;
+    font-size: var(--fs-contact);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1.5rem, 0.5677rem + 3.978vw, 3.75rem);
+  }
+
+  .footer-link {
+    font-family: var(--font-spartan);
+    font-size: var(--fs-footer-link);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .footer-link:hover,
+  .footer-link:focus-visible {
+    text-decoration: underline wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-skip-ink: none;
+  }
+
+  .footer-link[aria-disabled="true"] {
+    cursor: default;
+  }
+
+  .site-footer :global(:focus-visible) {
+    outline-color: #fff;
+  }
+
+  .footer-peach {
+    --peach-bottom: clamp(-1.375rem, -2.669rem + 5.525vw, 1.75rem);
+    position: absolute;
+    right: clamp(0rem, -1.2431rem + 5.3039vw, 1.125rem);
+    bottom: var(--peach-bottom);
+    z-index: 1;
+    display: block;
+    width: clamp(6.4375rem, 3.6402rem + 11.9337vw, 11.1875rem);
+    border-radius: 50%;
+  }
+
+  .footer-peach-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .site-footer .footer-peach:focus-visible {
+    outline: none;
+  }
+
+  .footer-peach::after {
+    content: "";
+    position: absolute;
+    inset: 4px 4px max(4px, calc(4px - var(--peach-bottom))) 4px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .footer-peach:focus-visible::after {
+    border: 2px solid #fff;
+    box-shadow: inset 0 0 0 2px #000;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-peach-img {
+      transition: transform 0.25s ease;
+    }
+
+    .footer-peach:hover .footer-peach-img,
+    .footer-peach:focus-visible .footer-peach-img {
+      transform: translateY(-6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .footer-peach {
+        animation-name: footer-peach-drop;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --site-footer;
+        animation-range: entry 0% entry 90%;
+      }
+    }
+  }
+
+  @keyframes footer-peach-drop {
+    from {
+      transform: translateY(-60%) rotate(-24deg);
+    }
+
+    to {
+      transform: none;
+    }
+  }
+</style>

@@ -1,9 +1,15 @@
 ---
+import "../../styles/fonts-zen-kaku-gothic-new.css";
 import type { GetStaticPaths } from "astro";
-import type { Project } from "@portfolio/content-schema";
+import type { Media, Project, ProjectBlock } from "@portfolio/content-schema";
+import CmsImage from "../../components/CmsImage.astro";
+import CmsVideo from "../../components/CmsVideo.astro";
+import SectionLabel from "../../components/SectionLabel.astro";
 import Base from "../../layouts/Base.astro";
 import { getSiteContent } from "../../lib/load.ts";
+import { SITE_NAME } from "../../lib/nav.ts";
 import { sanitizeRichText } from "../../lib/sanitize.ts";
+import { nonBlank, splitLines } from "../../lib/text.ts";
 
 interface Props {
   project: Project;
@@ -15,21 +21,435 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { project } = Astro.props;
-const summary = project.summary?.trim() || null;
-const rawBody = project.body?.trim();
-const body = rawBody ? sanitizeRichText(rawBody).trim() || null : null;
+const lead = nonBlank(project.lead) ?? nonBlank(project.summary);
+const intro = splitLines(project.intro);
+const rawBody = nonBlank(project.body);
+const body = rawBody ? nonBlank(sanitizeRichText(rawBody)) : null;
+const blocks: ProjectBlock[] = project.blocks ?? [];
+
+const meta = [
+  { term: "Disciplines", lines: splitLines(project.disciplines) },
+  { term: "Year", lines: project.year != null ? [String(project.year)] : [] },
+  { term: "Deliverables", lines: splitLines(project.deliverables) },
+].filter((item) => item.lines.length > 0);
+
+let numberedCount = 0;
+const numbers = blocks.map((block) => (block.fieldId === "numbered" ? ++numberedCount : 0));
+const pad = (n: number): string => String(n).padStart(2, "0");
+const labelledBefore = blocks.map((_, i) => blocks.slice(0, i).some((b) => b.fieldId === "heading"));
+const mediaAspect = (media: Media): string | undefined =>
+  media.width && media.height ? `--media-aspect: ${media.width} / ${media.height}` : undefined;
 ---
 
-<Base title={`${project.title} | Moyuri Kudo`}>
-  <p><a href="/">Moyuri Kudo</a></p>
-  <h1>{project.title}</h1>
-  <img
-    src={project.cover.url}
-    alt={project.cover.alt ?? ""}
-    width={project.cover.width}
-    height={project.cover.height}
-    decoding="async"
-  />
-  {summary && <p>{summary}</p>}
-  {body && <div set:html={body} />}
+<Base title={`${project.title} | ${SITE_NAME}`} description={lead ?? undefined} current="projects">
+  <article class="detail">
+    <CmsImage
+      class="detail-hero reveal"
+      media={project.cover}
+      sizes="(min-width: 1280px) 1160px, 94vw"
+      widths={[600, 960, 1200, 1600]}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <header class:list={["detail-head", { "has-meta": meta.length > 0 }]}>
+      <div class="head-main">
+        <div class="head-title">
+          <h1 class="detail-title">{project.title}</h1>
+          {lead && <p class="detail-lead">{lead}</p>}
+          <hr class="divider" />
+        </div>
+        {
+          intro.length > 0 && (
+            <div class="detail-intro">
+              {intro.map((line) => (
+                <p>{line}</p>
+              ))}
+            </div>
+          )
+        }
+      </div>
+      {
+        meta.length > 0 && (
+          <dl class="meta">
+            {meta.map((item) => (
+              <div class="meta-item">
+                <dt>{item.term}</dt>
+                <dd>
+                  {item.lines.map((line) => (
+                    <span class="meta-line">{line}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </header>
+    <div class="blocks">
+      {
+        blocks.length > 0
+          ? blocks.map((block, index) => {
+              switch (block.fieldId) {
+                case "heading": {
+                  const headline = nonBlank(block.headline);
+                  return (
+                    <div class="block block-heading has-label">
+                      <SectionLabel class="detail-label reveal">{block.label}</SectionLabel>
+                      {headline && <p class="headline">{headline}</p>}
+                    </div>
+                  );
+                }
+                case "subheading":
+                  return (
+                    <div class="block block-heading">
+                      {labelledBefore[index] ? (
+                        <h3 class="headline">{block.headline}</h3>
+                      ) : (
+                        <h2 class="headline">{block.headline}</h2>
+                      )}
+                    </div>
+                  );
+                case "text":
+                  return <div class="block rich" set:html={sanitizeRichText(block.body)} />;
+                case "figureText":
+                  return (
+                    <div class:list={["block", "figure-text", `figure-text--${block.side}`]}>
+                      <figure class="figure" style={mediaAspect(block.media)}>
+                        <CmsImage
+                          class="figure-img figure-text-img reveal"
+                          media={block.media}
+                          sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 94vw"
+                        />
+                        {splitLines(block.caption).length > 0 && (
+                          <figcaption>
+                            {splitLines(block.caption).map((line) => (
+                              <span class="caption-line">{line}</span>
+                            ))}
+                          </figcaption>
+                        )}
+                      </figure>
+                      <div class="rich" set:html={sanitizeRichText(block.body)} />
+                    </div>
+                  );
+                case "figures":
+                  return (
+                    <div
+                      class:list={["block", "figures", `figures--${block.aspect}`, `count-${block.items.length}`]}
+                    >
+                      {block.items.map((item) => (
+                        <figure class:list={["figure", `caption-${block.captionPosition}`]}>
+                          <CmsImage
+                            class="figure-img reveal"
+                            media={item.image}
+                            sizes={block.items.length > 1 ? "(min-width: 768px) 46vw, 94vw" : "(min-width: 1280px) 1160px, 94vw"}
+                          />
+                          {splitLines(item.caption).length > 0 && (
+                            <figcaption>
+                              {splitLines(item.caption).map((line) => (
+                                <span class="caption-line">{line}</span>
+                              ))}
+                            </figcaption>
+                          )}
+                        </figure>
+                      ))}
+                    </div>
+                  );
+                case "video":
+                  return (
+                    <figure class="block video">
+                      <CmsVideo
+                        class="reveal"
+                        src={block.src}
+                        poster={block.poster}
+                        label={nonBlank(block.caption) ? undefined : project.title}
+                      />
+                      {splitLines(block.caption).length > 0 && (
+                        <figcaption>
+                          {splitLines(block.caption).map((line) => (
+                            <span class="caption-line">{line}</span>
+                          ))}
+                        </figcaption>
+                      )}
+                    </figure>
+                  );
+                case "numbered":
+                  return (
+                    <h3 class="block numbered">
+                      <span class="number">{pad(numbers[index]!)}</span>
+                      {block.title}
+                    </h3>
+                  );
+                default:
+                  return null;
+              }
+            })
+          : body && <div class="block rich" set:html={body} />
+      }
+    </div>
+  </article>
 </Base>
+
+<style>
+  .detail {
+    padding: clamp(1rem, 0.3785rem + 2.6519vw, 2.5rem) var(--space-page-x);
+  }
+
+  .detail :global(.detail-hero) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-detail);
+  }
+
+  .detail-head {
+    display: grid;
+    gap: clamp(2rem, 0.7569rem + 5.3039vw, 5rem);
+    margin-top: var(--space-section);
+  }
+
+  @media (min-width: 1024px) {
+    .detail-head.has-meta {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      align-items: start;
+    }
+  }
+
+  .head-main {
+    display: grid;
+    gap: clamp(1.5rem, 1.0856rem + 1.768vw, 2.5rem);
+  }
+
+  .head-title {
+    display: grid;
+    gap: clamp(0.75rem, 0.5428rem + 0.884vw, 1.25rem);
+  }
+
+  .detail-title {
+    font-family: var(--font-hedvig), var(--font-zen);
+    font-weight: 400;
+    font-size: var(--fs-detail-title);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #000;
+  }
+
+  .detail-lead,
+  .detail-intro,
+  .headline,
+  .rich,
+  figcaption,
+  .numbered {
+    font-family: var(--font-zen);
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--color-sub);
+  }
+
+  .detail-lead {
+    font-size: var(--fs-detail-lead);
+    line-height: 1.5;
+  }
+
+  .divider {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #000;
+  }
+
+  .detail-intro {
+    font-size: var(--fs-detail-intro);
+    line-height: 1.8;
+  }
+
+  .meta {
+    display: grid;
+    gap: 1.5rem;
+    font-size: var(--fs-meta);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+
+  .meta-item {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .meta dt {
+    font-family: var(--font-hedvig);
+    font-weight: 400;
+    color: #000;
+  }
+
+  .meta dd {
+    font-family: var(--font-spartan);
+    font-weight: 400;
+    color: var(--color-sub);
+  }
+
+  .meta-line {
+    display: block;
+  }
+
+  .blocks {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 1.2928rem + 0.884vw, 2rem);
+    margin-top: var(--space-section);
+  }
+
+  .block-heading {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .block-heading.has-label:not(:first-child) {
+    margin-top: calc(var(--space-section) - clamp(1.5rem, 1.2928rem + 0.884vw, 2rem));
+  }
+
+  .detail :global(.detail-label) {
+    font-size: var(--fs-detail-label);
+  }
+
+  .headline {
+    font-size: var(--fs-detail-headline);
+    line-height: 1.8;
+  }
+
+  .rich {
+    font-size: var(--fs-detail-body);
+    line-height: 1.8;
+  }
+
+  .rich :global(p + p) {
+    margin-top: 0.6em;
+  }
+
+  .rich :global(a) {
+    text-underline-offset: 0.2em;
+  }
+
+  .figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6875rem;
+  }
+
+  .figure.caption-above {
+    flex-direction: column-reverse;
+  }
+
+  .figure :global(.figure-img) {
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-detail);
+    border: 1px solid #000;
+    background: #fff;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 0.6875rem;
+    font-size: var(--fs-caption);
+    line-height: 1.8;
+  }
+
+  .figures {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .figures.count-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .figures.count-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .figures--portrait :global(.figure-img) {
+    aspect-ratio: 3 / 4;
+  }
+
+  .figures--landscape :global(.figure-img) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .figure-text :global(.figure-text-img) {
+    aspect-ratio: var(--media-aspect, auto 4 / 3);
+  }
+
+  .figures--wide :global(.figure-img) {
+    aspect-ratio: 16 / 9;
+  }
+
+  .figure-text {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .figure-text {
+      grid-template-columns: minmax(0, 600fr) minmax(0, 520fr);
+      gap: 2.5rem;
+    }
+
+    .figure-text--right {
+      grid-template-columns: minmax(0, 520fr) minmax(0, 600fr);
+    }
+
+    .figure-text--right > .figure {
+      order: 2;
+    }
+  }
+
+  .video {
+    display: grid;
+    gap: 0.6875rem;
+  }
+
+  .video :global(video) {
+    width: 100%;
+    border-radius: var(--radius-detail);
+    background: var(--color-fill);
+  }
+
+  .numbered {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: var(--fs-numbered);
+    line-height: 1.5;
+  }
+
+  .number {
+    font-family: var(--font-hedvig);
+    color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .detail :global(.reveal) {
+        animation-name: blur-in;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+    }
+  }
+
+  @keyframes blur-in {
+    from {
+      filter: blur(10px);
+      opacity: 0.4;
+    }
+
+    to {
+      filter: blur(0);
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import "../../styles/fonts-noto-sans-jp.css";
+import MixedTitle from "../../components/MixedTitle.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import ScribbleDefs from "../../components/ScribbleDefs.astro";
+import Base from "../../layouts/Base.astro";
+import { getSiteContent } from "../../lib/load.ts";
+import { SITE_NAME } from "../../lib/nav.ts";
+
+const { projects } = await getSiteContent();
+---
+
+<Base title={`Projects | ${SITE_NAME}`} current="projects">
+  <ScribbleDefs />
+  <MixedTitle class="page-title" word="projects" as="h1" />
+  {
+    projects.length > 0 ? (
+      <ul class="grid">
+        {projects.map((project) => (
+          <li>
+            <ProjectCard
+              project={project}
+              headingLevel="h2"
+              sizes="(min-width: 1280px) 526px, (min-width: 768px) 41vw, 88vw"
+            />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="empty">準備中です。</p>
+    )
+  }
+</Base>
+
+<style>
+  :global(.page-title) {
+    padding: clamp(2rem, 1.1713rem + 3.5359vw, 4rem) var(--space-page-x) clamp(2rem, 1.5856rem + 1.768vw, 3rem);
+  }
+
+  .grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 2.2928rem + 0.884vw, 3rem);
+    padding: 0 var(--space-page-x) clamp(3.75rem, 2.7141rem + 4.4199vw, 6.25rem);
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 0 clamp(1.25rem, -8.125rem + 19.5313vw, 7.5rem) 3.75rem var(--space-page-x);
+    }
+  }
+
+  .empty {
+    padding: 0 var(--space-page-x) 4rem;
+  }
+</style>

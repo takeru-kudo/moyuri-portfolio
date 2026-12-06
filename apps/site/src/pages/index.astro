@@ -1,31 +1,338 @@
 ---
+import "../styles/fonts-noto-sans-jp.css";
+import { Image } from "astro:assets";
+import peach from "../assets/peach.webp";
+import MixedTitle from "../components/MixedTitle.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ScribbleDefs from "../components/ScribbleDefs.astro";
+import ViewMore from "../components/ViewMore.astro";
 import Base from "../layouts/Base.astro";
+import { mediaUrl } from "../lib/fixture-media.ts";
 import { getSiteContent } from "../lib/load.ts";
+import { SITE_NAME } from "../lib/nav.ts";
+import { nonBlank, splitLines } from "../lib/text.ts";
 
-const { projects, site } = await getSiteContent();
-const tagline = site?.tagline?.trim() || null;
+const MAX_FEATURED = 3;
+
+const { projects, profile, site } = await getSiteContent();
+const name = nonBlank(profile?.name) ?? SITE_NAME;
+const nameWords = name.split(/\s+/);
+const heroLines = splitLines(site?.heroLines ?? site?.tagline);
+const featured = projects.filter((project) => project.featured).slice(0, MAX_FEATURED);
+const homeIntro = splitLines(profile?.homeIntro);
+const trailSources = await Promise.all(featured.map((project) => mediaUrl(project.cover, 600)));
 ---
 
-<Base title="Moyuri Kudo">
-  <h1>Moyuri Kudo</h1>
-  {tagline && <p>{tagline}</p>}
+<Base title={SITE_NAME} description={nonBlank(site?.tagline)}>
+  <section class="hero" aria-labelledby="hero-name" data-trail={JSON.stringify(trailSources)}>
+    <div class="trail-layer" data-trail-layer aria-hidden="true"></div>
+    <div class="hero-text">
+      <h1 class="hero-name" id="hero-name">
+        {nameWords.map((word, i) => (i === 0 ? word : <><br /> {word}</>))}
+      </h1>
+      <div class="hero-sub">
+        {
+          heroLines.length > 0 && (
+            <p class="hero-lines">
+              {heroLines.map((line, i) => (
+                <>
+                  {i > 0 && " "}
+                  <span class="hero-line">{line}</span>
+                </>
+              ))}
+            </p>
+          )
+        }
+        <ViewMore href="/about/" label="view more" />
+      </div>
+    </div>
+    <Image
+      class="hero-peach"
+      src={peach}
+      alt=""
+      widths={[206, 500]}
+      sizes="(min-width: 768px) 250px, 103px"
+      loading="eager"
+    />
+    <p class="scroll-hint" aria-hidden="true">
+      <span class="scroll-text">scroll</span>
+      <svg class="scroll-arrow" viewBox="0 0 16 101" fill="none" preserveAspectRatio="none">
+        <path d="M8 0V99M1.6 92.6L8 99L14.4 92.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+    </p>
+  </section>
+
   {
-    projects.length === 0 ? (
-      <>
-        <p>準備中です。</p>
-        <p lang="en">Portfolio coming soon.</p>
-      </>
+    projects.length > 0 ? (
+      <section class="works" aria-labelledby="works-title">
+        <ScribbleDefs />
+        <MixedTitle class="works-title" word="projects" id="works-title" />
+        {featured.length > 0 && (
+          <ul class="stack">
+            {featured.map((project, index) => (
+              <li
+                class="stack-item"
+                style={`--i: ${index}; --self: --stack-${index + 1}; --next: ${index + 1 < featured.length ? `--stack-${index + 2}` : "none"}`}
+              >
+                <ProjectCard
+                  project={project}
+                  headingLevel="h3"
+                  showCategory
+                  sizes="(min-width: 1280px) 1040px, (min-width: 768px) 82vw, 88vw"
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+        <div class="works-more">
+          <ViewMore href="/projects/" label="view all" size="large" />
+        </div>
+      </section>
     ) : (
-      <section aria-labelledby="projects-heading">
-        <h2 id="projects-heading">Projects</h2>
-        <ul>
-          {projects.map((project) => (
-            <li>
-              <a href={`/projects/${project.slug}/`}>{project.title}</a>
-            </li>
-          ))}
-        </ul>
+      <section class="works works--empty" aria-labelledby="works-title">
+        <MixedTitle class="works-title" word="projects" id="works-title" />
+        <p class="empty">準備中です。</p>
+        <p class="empty" lang="en">Portfolio coming soon.</p>
       </section>
     )
   }
+
+  <section class="home-about" aria-labelledby="about-title">
+    <MixedTitle class="about-title" word="about" id="about-title" />
+    <div class="about-body">
+      {
+        homeIntro.length > 0 && (
+          <p class="about-text">
+            {homeIntro.map((line, i) => (
+              <>
+                {i > 0 && <br />}
+                {line}
+              </>
+            ))}
+          </p>
+        )
+      }
+      <ViewMore href="/about/" label="view more" />
+    </div>
+  </section>
 </Base>
+
+<script>
+  import "../scripts/trail.ts";
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    padding: var(--space-hero-top) clamp(1.25rem, 0.732rem + 2.2099vw, 2.5rem)
+      clamp(3.75rem, 9.054rem - 6.63vw, 7.5rem);
+  }
+
+  .trail-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .trail-layer :global(.trail-img) {
+    position: absolute;
+    width: clamp(10rem, 7.5138rem + 10.6077vw, 16rem);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    opacity: 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .hero-text {
+    position: relative;
+    display: grid;
+    gap: clamp(6.75rem, 4.886rem + 7.956vw, 11.25rem);
+  }
+
+  .hero-name {
+    font-family: var(--font-hedvig);
+    font-weight: 400;
+    font-size: var(--fs-hero);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-sub {
+    display: grid;
+    justify-items: start;
+    gap: clamp(0.5rem, 0.2928rem + 0.884vw, 1rem);
+  }
+
+  .hero-lines {
+    font-family: var(--font-spartan);
+    font-weight: 500;
+    font-size: var(--fs-hero-sub);
+    line-height: 1.4;
+    color: var(--color-sub);
+  }
+
+  .hero-line:first-child {
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    .hero-lines {
+      max-width: 75%;
+    }
+
+    .hero-line {
+      display: block;
+    }
+  }
+
+  .hero-peach {
+    position: absolute;
+    top: clamp(17.0625rem, 8.49rem + 36.57vw, 37.75rem);
+    right: clamp(0.625rem, -0.1519rem + 3.3149vw, 2.5rem);
+    width: clamp(6.4375rem, 2.63rem + 16.24vw, 15.625rem);
+    height: auto;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    right: clamp(1.25rem, 0.2141rem + 4.4199vw, 3.75rem);
+    bottom: var(--space-hero-top);
+    display: flex;
+    align-items: flex-end;
+    gap: 0.25rem;
+    color: var(--color-ink);
+  }
+
+  .scroll-text {
+    writing-mode: vertical-rl;
+    font-family: var(--font-spartan);
+    font-size: clamp(0.75rem, 0.6982rem + 0.221vw, 0.875rem);
+    line-height: 1;
+  }
+
+  .scroll-arrow {
+    width: 1rem;
+    height: clamp(3.75rem, 2.7141rem + 4.4199vw, 6.25rem);
+  }
+
+  .works {
+    background: var(--color-band);
+    padding-bottom: clamp(2.5rem, 1.982rem + 2.2099vw, 3.75rem);
+  }
+
+  .works :global(.works-title) {
+    padding: clamp(3.375rem, 2.1837rem + 5.0829vw, 6.25rem) var(--space-page-x) clamp(2.5rem, 1.982rem + 2.2099vw, 3.75rem);
+  }
+
+  .stack {
+    list-style: none;
+    display: grid;
+    gap: clamp(2rem, 1.5856rem + 1.768vw, 3rem);
+    padding-inline: clamp(1.5rem, -0.9862rem + 10.6077vw, 7.5rem);
+    timeline-scope: --stack-1, --stack-2, --stack-3;
+  }
+
+  .works-more {
+    display: flex;
+    justify-content: flex-end;
+    padding: clamp(2rem, 1.5856rem + 1.768vw, 3rem) clamp(1.25rem, 0.732rem + 2.2099vw, 2.5rem) 0;
+  }
+
+  .empty {
+    padding-inline: var(--space-page-x);
+  }
+
+  .home-about {
+    padding: clamp(3.375rem, 2.1837rem + 5.0829vw, 6.25rem) var(--space-page-x) clamp(2.5rem, 1.982rem + 2.2099vw, 3.75rem);
+  }
+
+  .home-about :global(.about-title) {
+    margin-bottom: clamp(2.125rem, 1.4517rem + 2.8729vw, 3.75rem);
+  }
+
+  .about-body {
+    display: grid;
+    justify-items: start;
+    gap: clamp(3rem, 2.6892rem + 1.326vw, 3.75rem);
+  }
+
+  .about-text {
+    font-family: var(--font-noto);
+    font-size: var(--fs-home-about);
+    line-height: 1.8;
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .hero-name {
+        animation-name: hero-fade;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 60vh;
+      }
+    }
+
+    @supports (animation-timeline: view()) {
+      .hero-sub {
+        animation-name: hero-fade;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+    }
+
+    @supports (animation-timeline: view()) {
+      .hero-peach {
+        animation-name: hero-peach-drop;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+
+      .stack-item {
+        position: sticky;
+        top: calc(1.5rem + var(--i) * 1rem);
+        view-timeline-name: var(--self);
+      }
+
+      .stack-item:not(:last-child) > :global(.card) {
+        transform-origin: 50% 0;
+        animation-name: stack-cover;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: var(--next);
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+
+  @keyframes hero-fade {
+    to {
+      opacity: 0;
+      filter: blur(16px);
+    }
+  }
+
+  @keyframes hero-peach-drop {
+    from {
+      transform: translateY(-50%) rotate(-28deg);
+    }
+
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes stack-cover {
+    to {
+      transform: scale(0.92);
+      filter: brightness(0.7);
+    }
+  }
+</style>

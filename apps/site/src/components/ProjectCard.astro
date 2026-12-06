@@ -1,0 +1,144 @@
+---
+import type { Project } from "@portfolio/content-schema";
+import CmsImage from "./CmsImage.astro";
+
+interface Props {
+  project: Project;
+  headingLevel: "h2" | "h3";
+  showCategory?: boolean;
+  sizes?: string;
+  class?: string;
+}
+
+const { project, headingLevel: Heading, showCategory = false, sizes, class: className } = Astro.props;
+const JAPANESE_RE = /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/;
+const isJapanese = JAPANESE_RE.test(project.title);
+const category = showCategory ? (project.category?.name ?? null) : null;
+---
+
+<article class:list={["card", className]}>
+  <a class="card-link" href={`/projects/${project.slug}/`}>
+    <div class="card-media">
+      <CmsImage class="card-image" media={project.cover} alt="" sizes={sizes} widths={[400, 600, 800, 1200]} />
+      <svg class="scribble" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <use href="#scribble"></use>
+      </svg>
+    </div>
+    <div class="card-text">
+      {category && <p class="card-category">{category}</p>}
+      <div class="card-row">
+        <Heading class:list={["card-title", { "is-ja": isJapanese }]}>{project.title}</Heading>
+        {project.year != null && <p class="card-year">{project.year}</p>}
+      </div>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card-link {
+    display: grid;
+    gap: var(--space-card-gap);
+    text-decoration: none;
+    color: var(--color-ink);
+    border-radius: var(--radius-image);
+  }
+
+  .card-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-image);
+    aspect-ratio: 4 / 3;
+    background: var(--color-fill);
+  }
+
+  .card-media :global(.card-image) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-text {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .card-category {
+    font-family: var(--font-noto);
+    font-size: var(--fs-card-category);
+    color: var(--color-sub);
+    line-height: 1.6;
+  }
+
+  .card-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .card-title {
+    font-family: var(--font-inter);
+    font-weight: 600;
+    font-size: var(--fs-card-title);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    min-width: 0;
+  }
+
+  .card-title.is-ja {
+    font-family: var(--font-noto);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .card-year {
+    flex: none;
+    font-family: var(--font-inter);
+    font-weight: 500;
+    font-size: var(--fs-card-year);
+    color: var(--color-sub);
+  }
+
+  .scribble {
+    position: absolute;
+    inset: 8%;
+    width: 84%;
+    height: 84%;
+    pointer-events: none;
+    stroke: var(--color-accent);
+    stroke-width: 6px;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scribble {
+      transition:
+        stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.2s;
+    }
+
+    .card-link:hover .scribble,
+    .card-link:focus-visible .scribble {
+      opacity: 1;
+      stroke-dashoffset: 0;
+      animation: wobble 0.36s steps(1) infinite;
+    }
+  }
+
+  @keyframes wobble {
+    0% {
+      filter: url("#wobble-1");
+    }
+
+    33% {
+      filter: url("#wobble-2");
+    }
+
+    66% {
+      filter: url("#wobble-3");
+    }
+  }
+</style>

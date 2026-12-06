@@ -1,0 +1,22 @@
+---
+interface Props {
+  as?: "h2" | "h3" | "p";
+  id?: string;
+  class?: string;
+}
+
+const { as: Tag = "h2", id, class: className } = Astro.props;
+---
+
+<Tag class:list={["section-label", className]} id={id}><span aria-hidden="true">ー </span><slot /></Tag>
+
+<style>
+  .section-label {
+    font-family: var(--font-hedvig);
+    font-weight: 400;
+    font-size: var(--fs-label);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-accent);
+  }
+</style>

@@ -90,7 +90,7 @@ describe("loadContent", () => {
     assert.equal(dropped, 0);
     assert.deepEqual(
       content.projects.map((p) => p.slug),
-      ["sample-1", "sample-2"],
+      ["sample-1", "sample-2", "sample-3", "sample-4", "sample-5", "sample-6"],
     );
     assert.ok(content.site?.tagline);
   });
@@ -138,6 +138,31 @@ describe("loadContent", () => {
     );
     assert.equal(content.site, null);
     assert.equal(dropped, 4);
+  });
+
+  it("drops projects with an invalid block and objects with invalid new fields in draft mode", async () => {
+    const dir = await writeDir({
+      projects: list([
+        project(1, { blocks: [{ fieldId: "numbered", title: "Step" }] }),
+        project(2, { blocks: [{ fieldId: "video", src: "https://example.com/a.mp4" }] }),
+        project(3, { blocks: [{ fieldId: "figures", items: [] }] }),
+        project(4, { year: 1800 }),
+        project(5, { blocks: [{ fieldId: "video", src: "not a url" }] }),
+      ]),
+      profile: { ...sys("x"), timeline: [{ period: "", body: "b" }] },
+      site: { ...sys("y"), linkedinUrl: "http://insecure.example" },
+    });
+    const { content, dropped } = await loadContent(dir, "draft");
+    assert.deepEqual(
+      content.projects.map((p) => p.id),
+      ["p1"],
+    );
+    assert.equal(content.profile, null);
+    assert.equal(content.site, null);
+    assert.equal(dropped, 6);
+    const strict = await rejection(loadContent(dir, "published"));
+    assert.match(strict.message, /^projects\.json: 5 issue\(s\) at contents\.1\.blocks\.0\.src, /);
+    assert.ok(!strict.message.includes(SECRET));
   });
 
   it("fails in draft mode when a list file has the wrong shape", async () => {

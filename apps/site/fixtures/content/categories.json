@@ -6,9 +6,18 @@
       "updatedAt": "2026-01-01T00:00:00.000Z",
       "publishedAt": "2026-01-01T00:00:00.000Z",
       "revisedAt": "2026-01-01T00:00:00.000Z",
-      "name": "サンプル",
-      "slug": "sample"
+      "name": "UIUXデザイン",
+      "slug": "uiux"
+    },
+    {
+      "id": "fixture-category-2",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "publishedAt": "2026-01-01T00:00:00.000Z",
+      "revisedAt": "2026-01-01T00:00:00.000Z",
+      "name": "グラフィック",
+      "slug": "graphic"
     }
   ],
-  "totalCount": 1
+  "totalCount": 2
 }
