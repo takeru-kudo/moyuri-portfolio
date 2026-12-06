@@ -1,0 +1,35 @@
+---
+// Shared SVG definitions for the card hover scribble: one path symbol and three wobble filters.
+const seeds = [1, 2, 3];
+---
+
+<svg class="scribble-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    {
+      seeds.map((seed) => (
+        <filter id={`wobble-${seed}`} x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed={seed} result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      ))
+    }
+    <symbol id="scribble" viewBox="0 0 400 300" preserveAspectRatio="none">
+      <path
+        pathLength="1"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M36 236C70 150 120 70 186 84c58 12 22 120-26 112-44-8 4-118 78-128 70-10 120 52 104 112-14 54-92 70-108 24-14-40 52-74 104-52 40 18 46 66 36 100"
+      ></path>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+  .scribble-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+</style>

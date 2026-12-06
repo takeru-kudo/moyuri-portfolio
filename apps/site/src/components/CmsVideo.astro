@@ -1,0 +1,29 @@
+---
+// Renders a CMS video block. Fixture poster URLs resolve to committed files through astro:assets.
+import type { Media } from "@portfolio/content-schema";
+import { mediaUrl } from "../lib/fixture-media.ts";
+
+interface Props {
+  src: string;
+  poster?: Media | null;
+  label?: string;
+  class?: string;
+}
+
+const { src, poster, label, class: className } = Astro.props;
+
+const posterSrc = poster ? await mediaUrl(poster, 1600) : undefined;
+---
+
+<video
+  class={className}
+  src={src}
+  poster={posterSrc}
+  width={poster?.width}
+  height={poster?.height}
+  controls
+  playsinline
+  preload="none"
+  aria-label={label}
+>
+</video>

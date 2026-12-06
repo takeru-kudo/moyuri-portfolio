@@ -1,0 +1,69 @@
+/* Design tokens. Fluid values interpolate between 375px and 1280px viewports. */
+
+:root {
+  --color-bg: #fff;
+  --color-ink: rgba(0, 0, 0, 0.9);
+  --color-sub: rgba(0, 0, 0, 0.55);
+  --color-ghost: rgba(0, 0, 0, 0.48);
+  --color-accent: #ff5100;
+  --color-band: #e5e5e5;
+  --color-footer: #a38c8c;
+  --color-border: rgba(0, 0, 0, 0.15);
+  --color-outline: rgba(0, 0, 0, 0.2);
+  --color-fill: rgba(0, 0, 0, 0.05);
+  --color-focus: #1a5fd0;
+
+  --font-spartan: "Spartan", ui-sans-serif, system-ui, sans-serif;
+  --font-hedvig: "Hedvig Letters Serif", ui-serif, Georgia, serif;
+  --font-fahkwang: "Fahkwang", ui-sans-serif, system-ui, sans-serif;
+  --font-inter: "Inter", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-noto: "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-zen: "Zen Kaku Gothic New", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-image: 16px;
+  --radius-detail: 20px;
+  --radius-card: 8px;
+  --radius-button: 12px;
+  --radius-pill: 24px;
+
+  --page-max: 1280px;
+  --header-height: calc(var(--space-header-y) * 2 + 2.9375rem);
+
+  --fs-hero: clamp(5.25rem, 1.2099rem + 17.2376vw, 15rem);
+  --fs-hero-sub: clamp(1rem, 0.5856rem + 1.768vw, 2rem);
+  --fs-view-more: clamp(1rem, 0.7928rem + 0.884vw, 1.5rem);
+  --fs-view-all: clamp(1.25rem, 0.732rem + 2.2099vw, 2.5rem);
+  --fs-page-title: clamp(2.25rem, 1.5249rem + 3.0939vw, 4rem);
+  --fs-page-title-about: clamp(2.25rem, 1.732rem + 2.2099vw, 3.5rem);
+  --fs-brand: clamp(1.5rem, 1.3964rem + 0.442vw, 1.75rem);
+  --fs-card-title: clamp(1.125rem, 0.9696rem + 0.663vw, 1.5rem);
+  --fs-card-year: clamp(1rem, 0.9482rem + 0.221vw, 1.125rem);
+  --fs-card-category: clamp(0.875rem, 0.8232rem + 0.221vw, 1rem);
+  --fs-home-about: clamp(1rem, 0.9482rem + 0.221vw, 1.125rem);
+  --fs-statement: clamp(2.25rem, 1.5249rem + 3.0939vw, 4rem);
+  --fs-about-body: clamp(1rem, 0.7928rem + 0.884vw, 1.5rem);
+  --fs-profile-name: clamp(1.75rem, 1.3874rem + 1.547vw, 2.625rem);
+  --fs-profile-name-ja: clamp(0.875rem, 0.7196rem + 0.663vw, 1.25rem);
+  --fs-bio: clamp(0.875rem, 0.7196rem + 0.663vw, 1.25rem);
+  --fs-timeline-year: clamp(1.125rem, 0.7624rem + 1.547vw, 2rem);
+  --fs-timeline-body: clamp(0.875rem, 0.7196rem + 0.663vw, 1.25rem);
+  --fs-label: clamp(0.75rem, 0.3874rem + 1.547vw, 1.625rem);
+  --fs-contact: clamp(2rem, 1.6892rem + 1.326vw, 2.75rem);
+  --fs-footer-link: clamp(1.125rem, 0.9696rem + 0.663vw, 1.5rem);
+  --fs-detail-title: clamp(1.75rem, 1.3356rem + 1.768vw, 2.75rem);
+  --fs-detail-lead: clamp(1rem, 0.8446rem + 0.663vw, 1.375rem);
+  --fs-detail-intro: clamp(1rem, 0.7928rem + 0.884vw, 1.5rem);
+  --fs-detail-body: clamp(1rem, 0.8964rem + 0.442vw, 1.25rem);
+  --fs-detail-label: clamp(1.125rem, 0.9178rem + 0.884vw, 1.625rem);
+  --fs-meta: clamp(1rem, 0.8964rem + 0.442vw, 1.25rem);
+  --fs-detail-headline: clamp(1.25rem, 1.0428rem + 0.884vw, 1.75rem);
+  --fs-caption: clamp(0.75rem, 0.6982rem + 0.221vw, 0.875rem);
+  --fs-numbered: clamp(1.25rem, 1.0428rem + 0.884vw, 1.75rem);
+  --fs-nav: clamp(0.875rem, 0.8232rem + 0.221vw, 1rem);
+  --space-page-x: clamp(1.25rem, 0.2141rem + 4.4199vw, 3.75rem);
+  --space-section: clamp(3.0625rem, 1.7417rem + 5.6354vw, 6.25rem);
+  --space-header-y: clamp(1rem, 0.7928rem + 0.884vw, 1.5rem);
+  --space-header-x: clamp(1.25rem, 0.1105rem + 4.8619vw, 4rem);
+  --space-card-gap: clamp(1rem, 0.5856rem + 1.768vw, 2rem);
+  --space-hero-top: 3.75rem;
+}

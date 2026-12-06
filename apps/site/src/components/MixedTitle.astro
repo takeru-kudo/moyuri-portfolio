@@ -1,0 +1,75 @@
+---
+// Page and section titles that mix Fahkwang and Spartan letters per breakpoint.
+
+interface Props {
+  word: "projects" | "about";
+  as?: "h1" | "h2";
+  id?: string;
+  class?: string;
+}
+
+type Face = "f" | "s";
+
+/** Letter, desktop face, mobile face. */
+const LETTERS: Record<Props["word"], ReadonlyArray<readonly [string, Face, Face]>> = {
+  projects: [
+    ["P", "f", "s"],
+    ["r", "f", "f"],
+    ["o", "f", "f"],
+    ["j", "f", "f"],
+    ["e", "s", "s"],
+    ["c", "s", "s"],
+    ["t", "s", "f"],
+    ["s", "s", "s"],
+  ],
+  about: [
+    ["A", "f", "f"],
+    ["b", "f", "f"],
+    ["o", "s", "s"],
+    ["u", "s", "s"],
+    ["t", "f", "f"],
+  ],
+};
+
+const { word, as: Tag = "h2", id, class: className } = Astro.props;
+const letters = LETTERS[word];
+---
+
+<Tag class:list={["mixed-title", `mixed-title--${word}`, className]} id={id}>
+  {letters.map(([letter, desktop, mobile]) => <span class={`m-${mobile} d-${desktop}`}>{letter}</span>)}
+</Tag>
+
+<style>
+  .mixed-title {
+    font-size: var(--fs-page-title);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .mixed-title--about {
+    font-size: var(--fs-page-title-about);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .m-f {
+    font-family: var(--font-fahkwang);
+  }
+
+  .m-s {
+    font-family: var(--font-spartan);
+  }
+
+  @media (min-width: 768px) {
+    .d-f {
+      font-family: var(--font-fahkwang);
+    }
+
+    .d-s {
+      font-family: var(--font-spartan);
+    }
+  }
+</style>

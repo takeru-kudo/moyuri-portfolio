@@ -1,0 +1,133 @@
+---
+import { CONTACT_HREF, NAV_ITEMS, type NavKey } from "../lib/nav.ts";
+import Logo from "./Logo.astro";
+
+interface Props {
+  current: NavKey | null;
+}
+
+const { current } = Astro.props;
+const items = [...NAV_ITEMS.map((item) => ({ ...item, active: item.key === current })), { key: "contact", label: "Contact", href: CONTACT_HREF, active: false }];
+---
+
+<div class="mobile-menu" data-menu>
+  <a class="toggle" href="#mobile-menu" data-menu-link aria-label="メニューを開く">
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <path d="M9 22H35M9 11H35M9 33H35" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </a>
+  <button class="toggle" type="button" data-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="メニューを開く" hidden>
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <path d="M9 22H35M9 11H35M9 33H35" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+  <div class="overlay" id="mobile-menu" data-menu-panel>
+    <div class="overlay-bar">
+      <Logo />
+      <a class="toggle" href="#" data-menu-close aria-label="メニューを閉じる">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M12 12L32 32M32 12L12 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </a>
+    </div>
+    <nav class="overlay-nav" aria-label="メニュー">
+      <ul class="overlay-links">
+        {
+          items.map((item) => (
+            <li>
+              <a class="overlay-link" href={item.href} aria-current={item.active ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<script>
+  import "../scripts/menu.ts";
+</script>
+
+<style>
+  .mobile-menu {
+    display: contents;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #1e1e1e;
+    cursor: pointer;
+    border-radius: var(--radius-card);
+  }
+
+  .toggle[hidden] {
+    display: none;
+  }
+
+  .overlay {
+    display: none;
+  }
+
+  .overlay:target,
+  .overlay[data-open] {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .overlay-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-header-y) var(--space-header-x);
+    min-height: 4.75rem;
+  }
+
+  .overlay-nav {
+    padding: 2.5rem var(--space-page-x);
+  }
+
+  .overlay-links {
+    list-style: none;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .overlay-link {
+    font-family: var(--font-spartan);
+    font-weight: 500;
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .overlay-link[aria-current="page"] {
+    text-decoration: underline wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-skip-ink: none;
+  }
+
+  @media (min-width: 768px) {
+    .toggle,
+    .overlay:target,
+    .overlay[data-open] {
+      display: none;
+    }
+  }
+</style>

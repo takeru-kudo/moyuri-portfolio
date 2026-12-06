@@ -6,26 +6,278 @@
       "updatedAt": "2026-01-01T00:00:00.000Z",
       "publishedAt": "2026-01-01T00:00:00.000Z",
       "revisedAt": "2026-01-01T00:00:00.000Z",
-      "title": "サンプル作品 1",
       "slug": "sample-1",
       "cover": {
-        "url": "https://images.microcms-assets.io/assets/fixture/sample-1.png",
-        "width": 1200,
-        "height": 800
+        "url": "https://images.microcms-assets.io/assets/fixture/cover-1.webp",
+        "width": 960,
+        "height": 720,
+        "alt": ""
       },
-      "summary": "フィクスチャの作品です。",
-      "body": "<p>フィクスチャの本文です。</p>",
+      "summary": "プロジェクトの概要のサンプルです。",
+      "lead": "サンプルのリード文です。プロジェクトを一文で説明します。",
+      "body": null,
+      "blocks": [
+        {
+          "fieldId": "heading",
+          "label": "Challenge",
+          "headline": "サンプルの課題をどう表現するか。"
+        },
+        {
+          "fieldId": "figureText",
+          "media": {
+            "url": "https://images.microcms-assets.io/assets/fixture/figure-landscape-1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": "横長のサンプル画像 1"
+          },
+          "caption": null,
+          "body": "<p>ここにはプロジェクトの説明文が入ります。サンプルの文章です。背景や目的、取り組んだ内容を簡潔にまとめます。</p><p>複数の段落で構成されたサンプルテキストです。段落の間隔や行の高さを確認するために使います。</p><p>検討した案や試行錯誤の過程を記述するための仮のテキストです。実際の内容は管理画面から入力します。</p>",
+          "side": [
+            "left"
+          ]
+        },
+        {
+          "fieldId": "heading",
+          "label": "Exploration",
+          "headline": "サンプルの方向性をどんな形にするか？"
+        },
+        {
+          "fieldId": "text",
+          "body": "<p>検討した案や試行錯誤の過程を記述するための仮のテキストです。実際の内容は管理画面から入力します。</p>"
+        },
+        {
+          "fieldId": "figures",
+          "items": [
+            {
+              "image": {
+                "url": "https://images.microcms-assets.io/assets/fixture/figure-portrait-1.webp",
+                "width": 600,
+                "height": 800,
+                "alt": "縦長のサンプル画像 1"
+              },
+              "caption": "サンプル案 1\n案の特徴と、採用しなかった理由を説明するキャプションです。"
+            },
+            {
+              "image": {
+                "url": "https://images.microcms-assets.io/assets/fixture/figure-portrait-2.webp",
+                "width": 600,
+                "height": 800,
+                "alt": "縦長のサンプル画像 2"
+              },
+              "caption": "サンプル案 2\n案の特徴と、検討の結果を説明するキャプションです。"
+            },
+            {
+              "image": {
+                "url": "https://images.microcms-assets.io/assets/fixture/figure-portrait-3.webp",
+                "width": 600,
+                "height": 800,
+                "alt": "縦長のサンプル画像 3"
+              },
+              "caption": "サンプル案 3\n採用した理由を説明するキャプションです。"
+            }
+          ],
+          "aspect": [
+            "portrait"
+          ],
+          "captionPosition": [
+            "below"
+          ]
+        },
+        {
+          "fieldId": "text",
+          "body": "<p>ここにはプロジェクトの説明文が入ります。サンプルの文章です。背景や目的、取り組んだ内容を簡潔にまとめます。</p><p>複数の段落で構成されたサンプルテキストです。段落の間隔や行の高さを確認するために使います。</p>"
+        },
+        {
+          "fieldId": "heading",
+          "label": "Process",
+          "headline": "サンプルのツールで試行錯誤する"
+        },
+        {
+          "fieldId": "figures",
+          "items": [
+            {
+              "image": {
+                "url": "https://images.microcms-assets.io/assets/fixture/figure-portrait-2.webp",
+                "width": 600,
+                "height": 800,
+                "alt": "縦長のサンプル画像 2"
+              },
+              "caption": "上に置くキャプション 1"
+            },
+            {
+              "image": {
+                "url": "https://images.microcms-assets.io/assets/fixture/figure-portrait-3.webp",
+                "width": 600,
+                "height": 800,
+                "alt": "縦長のサンプル画像 3"
+              },
+              "caption": "上に置くキャプション 2"
+            }
+          ],
+          "aspect": [
+            "portrait"
+          ],
+          "captionPosition": [
+            "above"
+          ]
+        },
+        {
+          "fieldId": "text",
+          "body": "<p>検討した案や試行錯誤の過程を記述するための仮のテキストです。実際の内容は管理画面から入力します。</p>"
+        },
+        {
+          "fieldId": "heading",
+          "label": "Concept",
+          "headline": "サンプルのコンセプトを一つの世界に。"
+        },
+        {
+          "fieldId": "text",
+          "body": "<p>ここにはプロジェクトの説明文が入ります。サンプルの文章です。背景や目的、取り組んだ内容を簡潔にまとめます。</p><p>複数の段落で構成されたサンプルテキストです。段落の間隔や行の高さを確認するために使います。</p><p>検討した案や試行錯誤の過程を記述するための仮のテキストです。実際の内容は管理画面から入力します。</p>"
+        },
+        {
+          "fieldId": "figures",
+          "items": [
+            {
+              "image": {
+                "url": "https://images.microcms-assets.io/assets/fixture/figure-wide-1.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": "ワイドのサンプル画像"
+              },
+              "caption": "ワイド画像のキャプション"
+            }
+          ],
+          "aspect": [
+            "wide"
+          ],
+          "captionPosition": [
+            "above"
+          ]
+        },
+        {
+          "fieldId": "heading",
+          "label": "Design Detail",
+          "headline": null
+        },
+        {
+          "fieldId": "subheading",
+          "headline": "サンプルの体験を自分の関心で色付ける"
+        },
+        {
+          "fieldId": "figures",
+          "items": [
+            {
+              "image": {
+                "url": "https://images.microcms-assets.io/assets/fixture/figure-portrait-1.webp",
+                "width": 600,
+                "height": 800,
+                "alt": "縦長のサンプル画像 1"
+              },
+              "caption": "下に置くキャプション 1"
+            },
+            {
+              "image": {
+                "url": "https://images.microcms-assets.io/assets/fixture/figure-portrait-2.webp",
+                "width": 600,
+                "height": 800,
+                "alt": "縦長のサンプル画像 2"
+              },
+              "caption": "下に置くキャプション 2"
+            }
+          ],
+          "aspect": [
+            "portrait"
+          ],
+          "captionPosition": [
+            "below"
+          ]
+        },
+        {
+          "fieldId": "video",
+          "src": "https://media.moyuri-kudo.com/fixture/sample.mp4",
+          "poster": {
+            "url": "https://images.microcms-assets.io/assets/fixture/video-poster.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": ""
+          },
+          "caption": "動画のキャプションのサンプル"
+        },
+        {
+          "fieldId": "text",
+          "body": "<p>ここにはプロジェクトの説明文が入ります。サンプルの文章です。背景や目的、取り組んだ内容を簡潔にまとめます。</p><p>検討した案や試行錯誤の過程を記述するための仮のテキストです。実際の内容は管理画面から入力します。</p>"
+        },
+        {
+          "fieldId": "subheading",
+          "headline": "サンプルの世界を主役にする"
+        },
+        {
+          "fieldId": "text",
+          "body": "<p>複数の段落で構成されたサンプルテキストです。段落の間隔や行の高さを確認するために使います。</p>"
+        },
+        {
+          "fieldId": "heading",
+          "label": "Outcome",
+          "headline": null
+        },
+        {
+          "fieldId": "subheading",
+          "headline": "作ったものが、サンプルの街へ。"
+        },
+        {
+          "fieldId": "figures",
+          "items": [
+            {
+              "image": {
+                "url": "https://images.microcms-assets.io/assets/fixture/figure-landscape-2.webp",
+                "width": 800,
+                "height": 600,
+                "alt": "横長のサンプル画像 2"
+              },
+              "caption": "横長画像のキャプション"
+            }
+          ],
+          "aspect": [
+            "landscape"
+          ],
+          "captionPosition": [
+            "below"
+          ]
+        },
+        {
+          "fieldId": "text",
+          "body": "<p>ここにはプロジェクトの説明文が入ります。サンプルの文章です。背景や目的、取り組んだ内容を簡潔にまとめます。</p>"
+        },
+        {
+          "fieldId": "heading",
+          "label": "Learning",
+          "headline": null
+        },
+        {
+          "fieldId": "subheading",
+          "headline": "サンプルから学んだこと。"
+        },
+        {
+          "fieldId": "text",
+          "body": "<p>検討した案や試行錯誤の過程を記述するための仮のテキストです。実際の内容は管理画面から入力します。</p><p>複数の段落で構成されたサンプルテキストです。段落の間隔や行の高さを確認するために使います。</p>"
+        }
+      ],
       "category": {
         "id": "fixture-category-1",
         "createdAt": "2026-01-01T00:00:00.000Z",
         "updatedAt": "2026-01-01T00:00:00.000Z",
         "publishedAt": "2026-01-01T00:00:00.000Z",
         "revisedAt": "2026-01-01T00:00:00.000Z",
-        "name": "サンプル",
-        "slug": "sample"
+        "name": "UIUXデザイン",
+        "slug": "uiux"
       },
+      "year": 2026,
+      "disciplines": "Concept Development\nArt Direction\nInteraction Design",
+      "deliverables": "Prototype\nLanding Page",
       "order": 1,
-      "featured": true
+      "featured": true,
+      "title": "サンプル通知ランディング",
+      "intro": "ここにはプロジェクトの説明文が入ります。サンプルの文章です。背景や目的、取り組んだ内容を簡潔にまとめます。\n検討した案や試行錯誤の過程を記述するための仮のテキストです。実際の内容は管理画面から入力します。\n複数の段落で構成されたサンプルテキストです。段落の間隔や行の高さを確認するために使います。"
     },
     {
       "id": "fixture-project-2",
@@ -33,19 +285,169 @@
       "updatedAt": "2026-01-01T00:00:00.000Z",
       "publishedAt": "2026-01-01T00:00:00.000Z",
       "revisedAt": "2026-01-01T00:00:00.000Z",
-      "title": "サンプル作品 2",
       "slug": "sample-2",
       "cover": {
-        "url": "https://images.microcms-assets.io/assets/fixture/sample-2.png",
-        "width": 800,
-        "height": 800
+        "url": "https://images.microcms-assets.io/assets/fixture/cover-2.webp",
+        "width": 960,
+        "height": 720,
+        "alt": ""
+      },
+      "summary": "プロジェクトの概要のサンプルです。",
+      "lead": "A placeholder lead for the second sample project.",
+      "body": "<p>Fallback body text rendered when no blocks are set.</p><p>ここにはプロジェクトの説明文が入ります。サンプルの文章です。背景や目的、取り組んだ内容を簡潔にまとめます。</p>",
+      "blocks": [
+        {
+          "fieldId": "heading",
+          "label": "Process",
+          "headline": "番号付きの見出しのサンプル"
+        },
+        {
+          "fieldId": "numbered",
+          "title": "最初のステップの見出し"
+        },
+        {
+          "fieldId": "text",
+          "body": "<p>ここにはプロジェクトの説明文が入ります。サンプルの文章です。背景や目的、取り組んだ内容を簡潔にまとめます。</p>"
+        },
+        {
+          "fieldId": "numbered",
+          "title": "次のステップの見出し"
+        },
+        {
+          "fieldId": "text",
+          "body": "<p>検討した案や試行錯誤の過程を記述するための仮のテキストです。実際の内容は管理画面から入力します。</p>"
+        },
+        {
+          "fieldId": "figureText",
+          "media": {
+            "url": "https://images.microcms-assets.io/assets/fixture/figure-portrait-1.webp",
+            "width": 600,
+            "height": 800,
+            "alt": "縦長のサンプル画像 1"
+          },
+          "caption": "右に置く画像のキャプション",
+          "body": "<p>複数の段落で構成されたサンプルテキストです。段落の間隔や行の高さを確認するために使います。</p>",
+          "side": [
+            "right"
+          ]
+        }
+      ],
+      "category": null,
+      "year": 2025,
+      "disciplines": "Graphic Design",
+      "deliverables": "Key Visual",
+      "order": 2,
+      "featured": true,
+      "title": "Sample Campaign"
+    },
+    {
+      "id": "fixture-project-3",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "publishedAt": "2026-01-01T00:00:00.000Z",
+      "revisedAt": "2026-01-01T00:00:00.000Z",
+      "slug": "sample-3",
+      "cover": {
+        "url": "https://images.microcms-assets.io/assets/fixture/cover-3.webp",
+        "width": 960,
+        "height": 720,
+        "alt": ""
       },
       "summary": null,
+      "lead": null,
       "body": null,
+      "blocks": [],
       "category": null,
+      "year": 2026,
+      "disciplines": null,
+      "deliverables": null,
+      "order": 3,
+      "featured": true,
+      "title": "Portfolio Site"
+    },
+    {
+      "id": "fixture-project-4",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "publishedAt": "2026-01-01T00:00:00.000Z",
+      "revisedAt": "2026-01-01T00:00:00.000Z",
+      "slug": "sample-4",
+      "cover": {
+        "url": "https://images.microcms-assets.io/assets/fixture/cover-4.webp",
+        "width": 960,
+        "height": 720,
+        "alt": ""
+      },
+      "summary": "プロジェクトの概要のサンプルです。",
+      "lead": null,
+      "body": "<p>ここにはプロジェクトの説明文が入ります。サンプルの文章です。背景や目的、取り組んだ内容を簡潔にまとめます。</p>",
+      "blocks": [],
+      "category": {
+        "id": "fixture-category-2",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "publishedAt": "2026-01-01T00:00:00.000Z",
+        "revisedAt": "2026-01-01T00:00:00.000Z",
+        "name": "グラフィック",
+        "slug": "graphic"
+      },
+      "year": null,
+      "disciplines": null,
+      "deliverables": null,
+      "order": 4,
+      "featured": false,
+      "title": "サンプルポスター"
+    },
+    {
+      "id": "fixture-project-5",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "publishedAt": "2026-01-01T00:00:00.000Z",
+      "revisedAt": "2026-01-01T00:00:00.000Z",
+      "slug": "sample-5",
+      "cover": {
+        "url": "https://images.microcms-assets.io/assets/fixture/cover-5.webp",
+        "width": 960,
+        "height": 720,
+        "alt": ""
+      },
+      "summary": "プロジェクトの概要のサンプルです。",
+      "lead": null,
+      "body": null,
+      "blocks": [],
+      "category": null,
+      "year": 2024,
+      "disciplines": null,
+      "deliverables": null,
+      "order": 5,
+      "featured": false,
+      "title": "Pattern Study"
+    },
+    {
+      "id": "fixture-project-6",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "publishedAt": "2026-01-01T00:00:00.000Z",
+      "revisedAt": "2026-01-01T00:00:00.000Z",
+      "slug": "sample-6",
+      "cover": {
+        "url": "https://images.microcms-assets.io/assets/fixture/cover-6.webp",
+        "width": 960,
+        "height": 720,
+        "alt": ""
+      },
+      "summary": "プロジェクトの概要のサンプルです。",
+      "lead": null,
+      "body": null,
+      "blocks": [],
+      "category": null,
+      "year": 2023,
+      "disciplines": null,
+      "deliverables": null,
       "order": null,
-      "featured": false
+      "featured": false,
+      "title": "サンプルアプリ画面"
     }
   ],
-  "totalCount": 2
+  "totalCount": 6
 }

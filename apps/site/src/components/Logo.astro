@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import { SITE_NAME } from "../lib/nav.ts";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a class:list={["logo", className]} href="/">
+  <Image class="logo-mark" src={logo} alt="" width={36} height={36} densities={[1, 2]} loading="eager" />
+  <span class="logo-text">{SITE_NAME}</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .logo-mark {
+    width: clamp(1.5rem, 1.1892rem + 1.326vw, 2.25rem);
+    height: auto;
+  }
+
+  .logo-text {
+    font-family: var(--font-spartan);
+    font-weight: 600;
+    font-size: var(--fs-brand);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    padding-top: 0.15em;
+  }
+</style>

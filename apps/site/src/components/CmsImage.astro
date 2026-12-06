@@ -1,0 +1,60 @@
+---
+// Renders CMS image media. Fixture URLs resolve to committed files through astro:assets.
+import { Image } from "astro:assets";
+import type { Media } from "@portfolio/content-schema";
+import { fixtureImage } from "../lib/fixture-media.ts";
+
+interface Props {
+  media: Media;
+  alt?: string;
+  class?: string;
+  sizes?: string;
+  widths?: number[];
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+  draggable?: "true" | "false";
+  "data-trail"?: string;
+}
+
+const {
+  media,
+  alt = media.alt ?? "",
+  class: className,
+  sizes = "100vw",
+  widths = [400, 800, 1200, 1600],
+  loading = "lazy",
+  fetchpriority,
+  ...rest
+} = Astro.props;
+
+const local = await fixtureImage(media.url);
+const localWidths = local ? widths.filter((w) => w <= local.width) : [];
+---
+
+{
+  local ? (
+    <Image
+      src={local}
+      alt={alt}
+      class={className}
+      sizes={sizes}
+      widths={localWidths.length > 0 ? localWidths : [local.width]}
+      loading={loading}
+      decoding="async"
+      fetchpriority={fetchpriority}
+      {...rest}
+    />
+  ) : (
+    <img
+      src={media.url}
+      alt={alt}
+      class={className}
+      width={media.width}
+      height={media.height}
+      loading={loading}
+      decoding="async"
+      fetchpriority={fetchpriority}
+      {...rest}
+    />
+  )
+}

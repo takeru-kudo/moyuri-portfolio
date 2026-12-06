@@ -15,8 +15,12 @@ export default defineConfig({
   },
   integrations: [securityHeaders()],
   vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
     define: {
       __CONTENT_FIXTURE_DIR__: JSON.stringify(fixtureDir),
+      __FIXTURE_MEDIA__: JSON.stringify(!process.env.CONTENT_DIR),
     },
   },
 });

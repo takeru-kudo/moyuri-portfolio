@@ -1,0 +1,236 @@
+---
+import "../styles/fonts-zen-kaku-gothic-new.css";
+import CmsImage from "../components/CmsImage.astro";
+import MixedTitle from "../components/MixedTitle.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import Timeline from "../components/Timeline.astro";
+import Base from "../layouts/Base.astro";
+import { getSiteContent } from "../lib/load.ts";
+import { SITE_NAME } from "../lib/nav.ts";
+import { nonBlank, splitParagraphs } from "../lib/text.ts";
+
+const { profile } = await getSiteContent();
+const name = nonBlank(profile?.name) ?? SITE_NAME;
+const nameJa = nonBlank(profile?.nameJa);
+const statement = nonBlank(profile?.statement);
+const intro = splitParagraphs(profile?.intro);
+const bio = splitParagraphs(profile?.bio);
+const timeline = profile?.timeline ?? [];
+const gallery = profile?.gallery ?? [];
+const portrait = profile?.portrait ?? null;
+const hasHello = statement !== null || intro.length > 0 || portrait !== null;
+---
+
+<Base title={`About | ${SITE_NAME}`} current="about">
+  <MixedTitle class="page-title" word="about" as="h1" />
+
+  {
+    hasHello && (
+      <section class="section hello" aria-labelledby="hello-label">
+        <SectionLabel id="hello-label">hello</SectionLabel>
+        <div class="hello-grid">
+          <div class="hello-text">
+            {statement && <p class="statement">{statement}</p>}
+            {intro.map((lines) => (
+              <p class="body-text">
+                {lines.map((line, i) => (
+                  <>
+                    {i > 0 && <br />}
+                    {line}
+                  </>
+                ))}
+              </p>
+            ))}
+          </div>
+          {portrait && (
+            <CmsImage
+              class="portrait drop"
+              media={portrait}
+              sizes="(min-width: 768px) 300px, 70vw"
+              widths={[300, 600]}
+            />
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section profile" aria-labelledby="profile-label">
+    <SectionLabel id="profile-label">profile</SectionLabel>
+    <p class="profile-name">
+      <span class="name-en">{name}</span>
+      {nameJa && <span class="name-ja">{nameJa}</span>}
+    </p>
+    {
+      bio.map((lines) => (
+        <p class="bio">
+          {lines.map((line, i) => (
+            <>
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </p>
+      ))
+    }
+  </section>
+
+  {
+    timeline.length > 0 && (
+      <section class="section experience" aria-labelledby="experience-label">
+        <SectionLabel id="experience-label">work experience</SectionLabel>
+        <Timeline entries={timeline} />
+      </section>
+    )
+  }
+
+  {
+    gallery.length > 0 && (
+      <section class="section gallery-section" aria-labelledby="gallery-label">
+        <SectionLabel id="gallery-label">photo gallery</SectionLabel>
+        <ul class="gallery drop" tabindex="0" aria-labelledby="gallery-label">
+          {gallery.map((media) => (
+            <li>
+              <CmsImage class="gallery-img" media={media} sizes="300px" widths={[300, 600]} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  :global(.page-title) {
+    padding: clamp(2rem, 1.1713rem + 3.5359vw, 4rem) var(--space-page-x) 0;
+  }
+
+  .section {
+    display: grid;
+    gap: clamp(1.5rem, 1.0856rem + 1.768vw, 2.5rem);
+    padding: var(--space-section) var(--space-page-x) 0;
+  }
+
+  .hello-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .hello-grid {
+      grid-template-columns: minmax(0, 1fr) 18.75rem;
+      align-items: start;
+      gap: clamp(2rem, -2.5rem + 9.375vw, 5rem);
+    }
+  }
+
+  .hello-text {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .statement {
+    font-family: var(--font-hedvig), var(--font-zen);
+    font-weight: 400;
+    font-size: var(--fs-statement);
+    line-height: 1.4;
+  }
+
+  .body-text {
+    font-family: var(--font-zen);
+    font-weight: 500;
+    font-size: var(--fs-about-body);
+    line-height: 1.9;
+  }
+
+  .hello-grid :global(.portrait) {
+    width: min(18.75rem, 70vw);
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-image);
+  }
+
+  .profile-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+  }
+
+  .name-en {
+    font-family: var(--font-spartan);
+    font-weight: 500;
+    font-size: var(--fs-profile-name);
+    line-height: 1.2;
+  }
+
+  .name-ja {
+    font-family: var(--font-zen);
+    font-weight: 500;
+    font-size: var(--fs-profile-name-ja);
+    color: var(--color-sub);
+  }
+
+  .bio {
+    max-width: 48rem;
+    font-family: var(--font-zen);
+    font-weight: 500;
+    font-size: var(--fs-bio);
+    line-height: 1.9;
+  }
+
+  .gallery-section {
+    padding-inline: 0;
+    padding-bottom: var(--space-section);
+  }
+
+  .gallery-section :global(.section-label) {
+    padding-inline: var(--space-page-x);
+  }
+
+  .gallery {
+    list-style: none;
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding: 0 var(--space-page-x) 1rem;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--space-page-x);
+  }
+
+  .gallery li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .gallery :global(.gallery-img) {
+    width: clamp(12.5rem, 9.392rem + 13.2597vw, 18.75rem);
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-image);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .section :global(.drop) {
+        animation-name: drop-in;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+    }
+  }
+
+  @keyframes drop-in {
+    from {
+      transform: translateY(-3rem) rotate(-4deg);
+      opacity: 0;
+    }
+
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  size?: "large" | "small";
+  class?: string;
+}
+
+const { href, label, size = "small", class: className } = Astro.props;
+---
+
+<a class:list={["view-more", `view-more--${size}`, className]} href={href}>
+  {label}<span aria-hidden="true">→</span>
+</a>
+
+<style>
+  .view-more {
+    display: inline-block;
+    font-family: var(--font-fahkwang);
+    font-weight: 400;
+    text-transform: lowercase;
+    line-height: 1.4;
+    color: var(--color-ink);
+    text-decoration: underline wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-skip-ink: none;
+  }
+
+  .view-more--small {
+    font-size: var(--fs-view-more);
+  }
+
+  .view-more--large {
+    font-size: var(--fs-view-all);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .view-more {
+      text-decoration-color: transparent;
+      transition: text-decoration-color 0.2s;
+    }
+
+    .view-more:hover,
+    .view-more:focus-visible {
+      text-decoration-color: currentColor;
+    }
+  }
+</style>
