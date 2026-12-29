@@ -1,0 +1,142 @@
+---
+import type { TimelineEntry } from "@portfolio/content-schema";
+import { splitLines } from "../lib/text.ts";
+
+interface Props {
+  entries: TimelineEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ol class="timeline">
+  {
+    entries.map((entry, index) => (
+      <li class:list={["entry", index % 2 === 0 ? "entry--left" : "entry--right"]}>
+        <span class="dot" aria-hidden="true" />
+        <div class="entry-text">
+          <p class="period">{entry.period}</p>
+          {splitLines(entry.body).length > 0 && (
+            <p class="body">
+              {splitLines(entry.body).map((line, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {line}
+                </>
+              ))}
+            </p>
+          )}
+          {splitLines(entry.note).length > 0 && <p class="note">{splitLines(entry.note).join(" ")}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    position: relative;
+    display: grid;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.9375rem;
+    bottom: 0;
+    left: 0.9375rem;
+    width: 1px;
+    background: var(--color-outline);
+  }
+
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.875rem 1fr;
+    column-gap: 1rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .entry:last-child {
+    padding-bottom: 0;
+  }
+
+  .dot {
+    position: relative;
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-outline);
+    background: var(--color-bg);
+  }
+
+  .dot::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+
+  .entry-text {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 0.125rem;
+  }
+
+  .period {
+    font-family: var(--font-spartan);
+    font-weight: 500;
+    font-size: var(--fs-timeline-year);
+    line-height: 1.3;
+  }
+
+  .body,
+  .note {
+    font-family: var(--font-zen);
+    font-weight: 500;
+    font-size: var(--fs-timeline-body);
+    line-height: 1.6;
+    color: var(--color-sub);
+  }
+
+  .note {
+    margin-top: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .timeline::before {
+      left: 50%;
+      transform: translateX(-0.5px);
+    }
+
+    .entry {
+      grid-template-columns: 1fr 1.875rem 1fr;
+      column-gap: 1.25rem;
+      padding-bottom: 3.75rem;
+    }
+
+    .dot {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .entry--left .entry-text {
+      grid-column: 1;
+      grid-row: 1;
+      text-align: right;
+      justify-items: end;
+    }
+
+    .entry--right .entry-text {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .body,
+    .note {
+      max-width: 24em;
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import { CONTACT_HREF, NAV_ITEMS, type NavKey } from "../lib/nav.ts";
+import Logo from "./Logo.astro";
+import MobileMenu from "./MobileMenu.astro";
+
+interface Props {
+  current: NavKey | null;
+}
+
+const { current } = Astro.props;
+---
+
+<header class="site-header" id="top">
+  <Logo />
+  <nav class="pc-nav" aria-label="メイン">
+    <ul class="pc-links">
+      {
+        NAV_ITEMS.map((item) => (
+          <li>
+            <a class="pc-link" href={item.href} aria-current={item.key === current ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="pc-contact" href={CONTACT_HREF}>Contact</a>
+  </nav>
+  <MobileMenu current={current} />
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: var(--space-header-y) var(--space-header-x);
+    min-height: 4.75rem;
+  }
+
+  .pc-nav {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pc-links {
+    display: flex;
+    list-style: none;
+    gap: 0.25rem;
+  }
+
+  .pc-link,
+  .pc-contact {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.9375rem;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-spartan);
+    font-weight: 500;
+    font-size: var(--fs-nav);
+    line-height: 1;
+    text-decoration: none;
+    border-radius: var(--radius-card);
+  }
+
+  .pc-link {
+    color: var(--color-ghost);
+    transition: color 0.2s, background-color 0.2s;
+  }
+
+  .pc-link:hover,
+  .pc-link[aria-current="page"] {
+    color: var(--color-ink);
+  }
+
+  .pc-link:hover {
+    background: var(--color-fill);
+  }
+
+  .pc-contact {
+    background: var(--color-ink);
+    color: #fff;
+    transition: background-color 0.2s;
+  }
+
+  .pc-contact:hover {
+    background: #000;
+  }
+
+  @media (min-width: 768px) {
+    .pc-nav {
+      display: flex;
+    }
+  }
+</style>

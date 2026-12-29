@@ -4,5 +4,78 @@
   "publishedAt": "2026-01-01T00:00:00.000Z",
   "revisedAt": "2026-01-01T00:00:00.000Z",
   "name": "Moyuri Kudo",
-  "bio": "フィクスチャの自己紹介です。"
+  "nameJa": "サンプル 名前",
+  "homeIntro": "はじめまして。ここには自己紹介のサンプル文が入ります。\n現在はサンプル会社でデザイナーをしています。\n趣味や得意なことを一行で紹介します。\n領域にとらわれない様々なデザインを通して、\n誰かの心を動かす瞬間を作りたいと考えています。",
+  "statement": "A sample statement about designing experiences.",
+  "intro": "デザインについての考えを書くためのサンプル文です。\n使いやすさだけでなく、心地よさや楽しさも大切にしています。\n\n人の視点に立って考え、アイデアを形にする。\nここに実際の文章が入ります。",
+  "bio": "サンプル年、サンプル市生まれ。サンプル大学で学び、サンプル会社にてUIデザインを担当。趣味はサンプル、サンプル、サンプル。",
+  "portrait": {
+    "url": "https://images.microcms-assets.io/assets/fixture/portrait.webp",
+    "width": 600,
+    "height": 800,
+    "alt": "ポートレートのサンプル画像"
+  },
+  "timeline": [
+    {
+      "period": "2021 - 2022",
+      "body": "サンプル会社にてデザインのインターンを経験。",
+      "note": null
+    },
+    {
+      "period": "2023.4",
+      "body": "サンプル会社に入社。研修を経てバナーやページのビジュアル制作に携わる。",
+      "note": null
+    },
+    {
+      "period": "2024.3 - 2024.11",
+      "body": "サンプル機能のUIデザインを担当。社内向けのワークショップを企画。",
+      "note": null
+    },
+    {
+      "period": "2024.12 - 2025.9",
+      "body": "サンプルサービスのリードデザイナーとして方向性を検討。",
+      "note": "サンプルイベントに参加"
+    },
+    {
+      "period": "2025.10 - present",
+      "body": "UIデザインとリサーチの経験を活かし、課題設定から関わる。",
+      "note": null
+    },
+    {
+      "period": "2026.4 - present",
+      "body": "デザインシステムのリードを兼任。",
+      "note": "サンプルカンファレンスに参加"
+    },
+    {
+      "period": "2026.10",
+      "body": null,
+      "note": "サンプルアワードを受賞"
+    }
+  ],
+  "gallery": [
+    {
+      "url": "https://images.microcms-assets.io/assets/fixture/gallery-1.webp",
+      "width": 600,
+      "height": 800,
+      "alt": "ギャラリーのサンプル画像 1"
+    },
+    {
+      "url": "https://images.microcms-assets.io/assets/fixture/gallery-2.webp",
+      "width": 600,
+      "height": 800,
+      "alt": "ギャラリーのサンプル画像 2"
+    },
+    {
+      "url": "https://images.microcms-assets.io/assets/fixture/gallery-3.webp",
+      "width": 600,
+      "height": 800,
+      "alt": "ギャラリーのサンプル画像 3"
+    },
+    {
+      "url": "https://images.microcms-assets.io/assets/fixture/gallery-4.webp",
+      "width": 600,
+      "height": 800,
+      "alt": "ギャラリーのサンプル画像 4"
+    }
+  ]
 }
