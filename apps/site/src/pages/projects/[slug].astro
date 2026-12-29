@@ -191,7 +191,7 @@ const mediaAspect = (media: Media): string | undefined =>
 
 <style>
   .detail {
-    padding: clamp(1rem, 0.3785rem + 2.6519vw, 2.5rem) var(--space-page-x);
+    padding: clamp(1rem, 0.3785rem + 2.6519vw, 2.5rem) calc(var(--space-page-x) + var(--page-gutter));
   }
 
   .detail :global(.detail-hero) {

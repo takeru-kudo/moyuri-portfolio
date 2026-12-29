@@ -32,7 +32,8 @@ const { projects } = await getSiteContent();
 
 <style>
   :global(.page-title) {
-    padding: clamp(2rem, 1.1713rem + 3.5359vw, 4rem) var(--space-page-x) clamp(2rem, 1.5856rem + 1.768vw, 3rem);
+    padding: clamp(2rem, 1.1713rem + 3.5359vw, 4rem) calc(var(--space-page-x) + var(--page-gutter))
+      clamp(2rem, 1.5856rem + 1.768vw, 3rem);
   }
 
   .grid {
@@ -40,17 +41,18 @@ const { projects } = await getSiteContent();
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(2.5rem, 2.2928rem + 0.884vw, 3rem);
-    padding: 0 var(--space-page-x) clamp(3.75rem, 2.7141rem + 4.4199vw, 6.25rem);
+    padding: 0 calc(var(--space-page-x) + var(--page-gutter)) clamp(3.75rem, 2.7141rem + 4.4199vw, 6.25rem);
   }
 
   @media (min-width: 768px) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding: 0 clamp(1.25rem, -8.125rem + 19.5313vw, 7.5rem) 3.75rem var(--space-page-x);
+      padding: 0 calc(clamp(1.25rem, -8.125rem + 19.5313vw, 7.5rem) + var(--page-gutter)) 3.75rem
+        calc(var(--space-page-x) + var(--page-gutter));
     }
   }
 
   .empty {
-    padding: 0 var(--space-page-x) 4rem;
+    padding: 0 calc(var(--space-page-x) + var(--page-gutter)) 4rem;
   }
 </style>

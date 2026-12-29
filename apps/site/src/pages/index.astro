@@ -47,7 +47,7 @@ const homeIntro = splitLines(profile?.homeIntro);
       src={peach}
       alt=""
       widths={[206, 500]}
-      sizes="(min-width: 768px) 250px, 103px"
+      sizes="(min-width: 1281px) 19.53vw, (min-width: 768px) 250px, 103px"
       loading="eager"
     />
     <p class="scroll-hint" aria-hidden="true">
@@ -190,35 +190,81 @@ const homeIntro = splitLines(profile?.homeIntro);
     height: clamp(3.75rem, 2.7141rem + 4.4199vw, 6.25rem);
   }
 
+  /* Above 1280px the hero keeps scaling linearly from its 1280px values. */
+  @media (width > 1280px) {
+    .hero {
+      padding: 4.6875vw 3.125vw;
+    }
+
+    .hero-text {
+      gap: 14.0625vw;
+    }
+
+    .hero-name {
+      font-size: 18.75vw;
+    }
+
+    .hero-sub {
+      gap: 1.25vw;
+    }
+
+    .hero-lines {
+      font-size: 2.5vw;
+    }
+
+    .hero-peach {
+      top: 47.1875vw;
+      right: 3.125vw;
+      width: 19.53125vw;
+    }
+
+    .scroll-hint {
+      right: 4.6875vw;
+      bottom: 4.6875vw;
+      gap: 0.3125vw;
+    }
+
+    .scroll-text {
+      font-size: 1.09375vw;
+    }
+
+    .scroll-arrow {
+      width: 1.25vw;
+      height: 7.8125vw;
+    }
+  }
+
   .works {
     background: var(--color-band);
     padding-bottom: clamp(2.5rem, 1.982rem + 2.2099vw, 3.75rem);
   }
 
   .works :global(.works-title) {
-    padding: clamp(3.375rem, 2.1837rem + 5.0829vw, 6.25rem) var(--space-page-x) clamp(2.5rem, 1.982rem + 2.2099vw, 3.75rem);
+    padding: clamp(3.375rem, 2.1837rem + 5.0829vw, 6.25rem) calc(var(--space-page-x) + var(--page-gutter))
+      clamp(2.5rem, 1.982rem + 2.2099vw, 3.75rem);
   }
 
   .stack {
     list-style: none;
     display: grid;
     gap: clamp(2rem, 1.5856rem + 1.768vw, 3rem);
-    padding-inline: clamp(1.5rem, -0.9862rem + 10.6077vw, 7.5rem);
+    padding-inline: calc(clamp(1.5rem, -0.9862rem + 10.6077vw, 7.5rem) + var(--page-gutter));
     timeline-scope: --stack-1, --stack-2, --stack-3;
   }
 
   .works-more {
     display: flex;
     justify-content: flex-end;
-    padding: clamp(2rem, 1.5856rem + 1.768vw, 3rem) clamp(1.25rem, 0.732rem + 2.2099vw, 2.5rem) 0;
+    padding: clamp(2rem, 1.5856rem + 1.768vw, 3rem) calc(clamp(1.25rem, 0.732rem + 2.2099vw, 2.5rem) + var(--page-gutter)) 0;
   }
 
   .empty {
-    padding-inline: var(--space-page-x);
+    padding-inline: calc(var(--space-page-x) + var(--page-gutter));
   }
 
   .home-about {
-    padding: clamp(3.375rem, 2.1837rem + 5.0829vw, 6.25rem) var(--space-page-x) clamp(2.5rem, 1.982rem + 2.2099vw, 3.75rem);
+    padding: clamp(3.375rem, 2.1837rem + 5.0829vw, 6.25rem) calc(var(--space-page-x) + var(--page-gutter))
+      clamp(2.5rem, 1.982rem + 2.2099vw, 3.75rem);
   }
 
   .home-about :global(.about-title) {

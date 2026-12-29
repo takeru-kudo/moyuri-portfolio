@@ -48,7 +48,7 @@ const links = [
     border-top: 1px solid var(--color-border);
     color: #fff;
     view-timeline-name: --site-footer;
-    padding: clamp(2rem, 0.9641rem + 4.4199vw, 4rem) clamp(1.5rem, 0.4641rem + 4.4199vw, 4rem);
+    padding: clamp(2rem, 0.9641rem + 4.4199vw, 4rem) calc(clamp(1.5rem, 0.4641rem + 4.4199vw, 4rem) + var(--page-gutter));
   }
 
   .footer-body {
@@ -100,7 +100,7 @@ const links = [
   .footer-peach {
     --peach-bottom: clamp(-1.375rem, -2.669rem + 5.525vw, 1.75rem);
     position: absolute;
-    right: clamp(0rem, -1.2431rem + 5.3039vw, 1.125rem);
+    right: calc(clamp(0rem, -1.2431rem + 5.3039vw, 1.125rem) + var(--page-gutter));
     bottom: var(--peach-bottom);
     z-index: 1;
     display: block;

@@ -102,13 +102,13 @@ const hasHello = statement !== null || intro.length > 0 || portrait !== null;
 
 <style>
   :global(.page-title) {
-    padding: clamp(2rem, 1.1713rem + 3.5359vw, 4rem) var(--space-page-x) 0;
+    padding: clamp(2rem, 1.1713rem + 3.5359vw, 4rem) calc(var(--space-page-x) + var(--page-gutter)) 0;
   }
 
   .section {
     display: grid;
     gap: clamp(1.5rem, 1.0856rem + 1.768vw, 2.5rem);
-    padding: var(--space-section) var(--space-page-x) 0;
+    padding: var(--space-section) calc(var(--space-page-x) + var(--page-gutter)) 0;
   }
 
   .hello-grid {
@@ -185,7 +185,7 @@ const hasHello = statement !== null || intro.length > 0 || portrait !== null;
   }
 
   .gallery-section :global(.section-label) {
-    padding-inline: var(--space-page-x);
+    padding-inline: calc(var(--space-page-x) + var(--page-gutter));
   }
 
   .gallery {
@@ -193,9 +193,9 @@ const hasHello = statement !== null || intro.length > 0 || portrait !== null;
     display: flex;
     gap: 0.75rem;
     overflow-x: auto;
-    padding: 0 var(--space-page-x) 1rem;
+    padding: 0 calc(var(--space-page-x) + var(--page-gutter)) 1rem;
     scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--space-page-x);
+    scroll-padding-inline: calc(var(--space-page-x) + var(--page-gutter));
   }
 
   .gallery li {
