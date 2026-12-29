@@ -3,8 +3,8 @@
 :root {
   --color-bg: #fff;
   --color-ink: rgba(0, 0, 0, 0.9);
-  --color-sub: rgba(0, 0, 0, 0.55);
-  --color-ghost: rgba(0, 0, 0, 0.48);
+  --color-sub: rgba(0, 0, 0, 0.56);
+  --color-ghost: rgba(0, 0, 0, 0.56);
   --color-accent: #ff5100;
   --color-band: #e5e5e5;
   --color-footer: #a38c8c;
