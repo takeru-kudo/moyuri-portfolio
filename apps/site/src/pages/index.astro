@@ -4,10 +4,8 @@ import { Image } from "astro:assets";
 import peach from "../assets/peach.webp";
 import MixedTitle from "../components/MixedTitle.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import ScribbleDefs from "../components/ScribbleDefs.astro";
 import ViewMore from "../components/ViewMore.astro";
 import Base from "../layouts/Base.astro";
-import { mediaUrl } from "../lib/fixture-media.ts";
 import { getSiteContent } from "../lib/load.ts";
 import { SITE_NAME } from "../lib/nav.ts";
 import { nonBlank, splitLines } from "../lib/text.ts";
@@ -20,12 +18,10 @@ const nameWords = name.split(/\s+/);
 const heroLines = splitLines(site?.heroLines ?? site?.tagline);
 const featured = projects.filter((project) => project.featured).slice(0, MAX_FEATURED);
 const homeIntro = splitLines(profile?.homeIntro);
-const trailSources = await Promise.all(featured.map((project) => mediaUrl(project.cover, 600)));
 ---
 
 <Base title={SITE_NAME} description={nonBlank(site?.tagline)}>
-  <section class="hero" aria-labelledby="hero-name" data-trail={JSON.stringify(trailSources)}>
-    <div class="trail-layer" data-trail-layer aria-hidden="true"></div>
+  <section class="hero" aria-labelledby="hero-name">
     <div class="hero-text">
       <h1 class="hero-name" id="hero-name">
         {nameWords.map((word, i) => (i === 0 ? word : <><br /> {word}</>))}
@@ -65,7 +61,6 @@ const trailSources = await Promise.all(featured.map((project) => mediaUrl(projec
   {
     projects.length > 0 ? (
       <section class="works" aria-labelledby="works-title">
-        <ScribbleDefs />
         <MixedTitle class="works-title" word="projects" id="works-title" />
         {featured.length > 0 && (
           <ul class="stack">
@@ -117,10 +112,6 @@ const trailSources = await Promise.all(featured.map((project) => mediaUrl(projec
   </section>
 </Base>
 
-<script>
-  import "../scripts/trail.ts";
-</script>
-
 <style>
   .hero {
     position: relative;
@@ -128,25 +119,7 @@ const trailSources = await Promise.all(featured.map((project) => mediaUrl(projec
       clamp(3.75rem, 9.054rem - 6.63vw, 7.5rem);
   }
 
-  .trail-layer {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .trail-layer :global(.trail-img) {
-    position: absolute;
-    width: clamp(10rem, 7.5138rem + 10.6077vw, 16rem);
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--radius-card);
-    opacity: 0;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  }
-
   .hero-text {
-    position: relative;
     display: grid;
     gap: clamp(6.75rem, 4.886rem + 7.956vw, 11.25rem);
   }

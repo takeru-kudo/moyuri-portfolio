@@ -20,9 +20,6 @@ const category = showCategory ? (project.category?.name ?? null) : null;
   <a class="card-link" href={`/projects/${project.slug}/`}>
     <div class="card-media">
       <CmsImage class="card-image" media={project.cover} alt="" sizes={sizes} widths={[400, 600, 800, 1200]} />
-      <svg class="scribble" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <use href="#scribble"></use>
-      </svg>
     </div>
     <div class="card-text">
       {category && <p class="card-category">{category}</p>}
@@ -44,7 +41,6 @@ const category = showCategory ? (project.category?.name ?? null) : null;
   }
 
   .card-media {
-    position: relative;
     overflow: hidden;
     border-radius: var(--radius-image);
     aspect-ratio: 4 / 3;
@@ -97,48 +93,5 @@ const category = showCategory ? (project.category?.name ?? null) : null;
     font-weight: 500;
     font-size: var(--fs-card-year);
     color: var(--color-sub);
-  }
-
-  .scribble {
-    position: absolute;
-    inset: 8%;
-    width: 84%;
-    height: 84%;
-    pointer-events: none;
-    stroke: var(--color-accent);
-    stroke-width: 6px;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    opacity: 0;
-    overflow: visible;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .scribble {
-      transition:
-        stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1),
-        opacity 0.2s;
-    }
-
-    .card-link:hover .scribble,
-    .card-link:focus-visible .scribble {
-      opacity: 1;
-      stroke-dashoffset: 0;
-      animation: wobble 0.36s steps(1) infinite;
-    }
-  }
-
-  @keyframes wobble {
-    0% {
-      filter: url("#wobble-1");
-    }
-
-    33% {
-      filter: url("#wobble-2");
-    }
-
-    66% {
-      filter: url("#wobble-3");
-    }
   }
 </style>

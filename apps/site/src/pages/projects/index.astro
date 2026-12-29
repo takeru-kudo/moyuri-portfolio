@@ -2,7 +2,6 @@
 import "../../styles/fonts-noto-sans-jp.css";
 import MixedTitle from "../../components/MixedTitle.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
-import ScribbleDefs from "../../components/ScribbleDefs.astro";
 import Base from "../../layouts/Base.astro";
 import { getSiteContent } from "../../lib/load.ts";
 import { SITE_NAME } from "../../lib/nav.ts";
@@ -11,7 +10,6 @@ const { projects } = await getSiteContent();
 ---
 
 <Base title={`Projects | ${SITE_NAME}`} current="projects">
-  <ScribbleDefs />
   <MixedTitle class="page-title" word="projects" as="h1" />
   {
     projects.length > 0 ? (
