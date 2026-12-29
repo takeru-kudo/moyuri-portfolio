@@ -26,7 +26,7 @@
   --radius-button: 12px;
   --radius-pill: 24px;
 
-  --page-max: 1280px;
+  --page-max: 1440px;
   /* Extra inline inset that centers a --page-max column. The percentage resolves against the
      containing block of the element that uses it, so use it on full-width boxes only. */
   --page-gutter: max(0px, (100% - var(--page-max)) / 2);

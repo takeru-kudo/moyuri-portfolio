@@ -46,7 +46,7 @@ const mediaAspect = (media: Media): string | undefined =>
     <CmsImage
       class="detail-hero reveal"
       media={project.cover}
-      sizes="(min-width: 1280px) 1160px, 94vw"
+      sizes="(min-width: 1440px) 1320px, (min-width: 1280px) calc(100vw - 120px), 94vw"
       widths={[600, 960, 1200, 1600]}
       loading="eager"
       fetchpriority="high"
@@ -118,7 +118,7 @@ const mediaAspect = (media: Media): string | undefined =>
                         <CmsImage
                           class="figure-img figure-text-img reveal"
                           media={block.media}
-                          sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 94vw"
+                          sizes="(min-width: 1440px) 686px, (min-width: 1280px) calc((100vw - 160px) * 15 / 28), (min-width: 768px) 50vw, 94vw"
                         />
                         {splitLines(block.caption).length > 0 && (
                           <figcaption>
@@ -141,7 +141,11 @@ const mediaAspect = (media: Media): string | undefined =>
                           <CmsImage
                             class="figure-img reveal"
                             media={item.image}
-                            sizes={block.items.length > 1 ? "(min-width: 768px) 46vw, 94vw" : "(min-width: 1280px) 1160px, 94vw"}
+                            sizes={
+                              block.items.length > 1
+                                ? "(min-width: 1440px) 652px, (min-width: 1280px) calc(50vw - 68px), (min-width: 768px) 46vw, 94vw"
+                                : "(min-width: 1440px) 1320px, (min-width: 1280px) calc(100vw - 120px), 94vw"
+                            }
                           />
                           {splitLines(item.caption).length > 0 && (
                             <figcaption>
